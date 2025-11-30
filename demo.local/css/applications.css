@@ -1,0 +1,383 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+.applications-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Хедер */
+.applications-header {
+    background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+    color: white;
+    padding: 2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.applications-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    transition: opacity 0.3s ease;
+}
+
+.back-link:hover {
+    opacity: 0.8;
+}
+
+.create-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.create-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Сообщения */
+.success {
+    background: linear-gradient(135deg, #2ed573 0%, #1dd1a1 100%);
+    color: white;
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 2.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(46, 213, 115, 0.3);
+    animation: slideDown 0.4s ease-out;
+}
+
+/* Статистика */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    padding: 1.5rem 2.5rem;
+    background: #f8f9ff;
+}
+
+.stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #2575fc;
+}
+
+.stat-card.pending {
+    border-left-color: #d6a500;
+}
+
+.stat-card.approved {
+    border-left-color: #2ed573;
+}
+
+.stat-card.rejected {
+    border-left-color: #ff6b6b;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #2575fc;
+    margin-bottom: 0.5rem;
+}
+
+.stat-card.pending .stat-number {
+    color: #d6a500;
+}
+
+.stat-card.approved .stat-number {
+    color: #2ed573;
+}
+
+.stat-card.rejected .stat-number {
+    color: #ff6b6b;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 600;
+}
+
+/* Список заявок */
+.applications-list {
+    padding: 2rem 2.5rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #666;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.empty-state p {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* Карточка заявки */
+.application-card {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #d6a500;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.application-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.application-card.status-approved {
+    border-left-color: #2ed573;
+}
+
+.application-card.status-rejected {
+    border-left-color: #ff6b6b;
+}
+
+.card-header {
+    background: #f8f9ff;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.application-id {
+    font-weight: 700;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.application-status {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.application-status.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.application-status.status-approved {
+    background: #d1edff;
+    color: #0c5460;
+}
+
+.application-status.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.info-value {
+    font-weight: 700;
+    color: #2575fc;
+    font-size: 0.95rem;
+}
+
+.card-actions {
+    padding: 1rem 1.5rem;
+    background: #f8f9ff;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-cancel {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: #ff5252;
+}
+
+.approved-actions {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.btn-download, .btn-reminder {
+    background: #2575fc;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.btn-download:hover, .btn-reminder:hover {
+    background: #6a11cb;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .applications-container {
+        margin: 0;
+        border-radius: 0;
+    }
+    
+    .applications-header {
+        padding: 1.5rem;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .applications-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .stats-cards {
+        padding: 1rem;
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .applications-list {
+        padding: 1rem;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+    
+    .card-actions {
+        justify-content: center;
+    }
+    
+    .approved-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-download, .btn-reminder, .btn-cancel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+    
+    .stats-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .empty-state {
+        padding: 2rem 1rem;
+    }
+}
